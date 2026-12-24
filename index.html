@@ -1,0 +1,85 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nithin Soundararajan | amiablejuggernaut</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1116;color:#edf3f8;font:17px/1.65 system-ui;--a:#70ebbf;--b:#25303b;--m:#abbac7}body.paper{background:#faf7ef;color:#22251f;--a:#a34423;--b:#ddd6c7;--m:#625f58;font-family:Georgia}header,main{width:min(91%,940px);margin:auto}header,nav,section{display:flex;gap:22px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--b)}button,a,small{font:14px monospace;color:var(--a);cursor:pointer;text-decoration:none}button{border:1px solid var(--b);background:none;border-radius:8px;padding:10px}a:hover,button:hover{text-decoration:underline}main{padding:7vh 0}h1{font-size:clamp(28px,7vw,76px);letter-spacing:-.055em;line-height:1.1;margin:22px 0}p{color:var(--m);max-width:660px}section{margin:40px 0}section a{flex:1;min-width:245px;border:1px solid var(--b);padding:26px;border-radius:12px;font: bold 24px system-ui}section p{font:16px/1.5 system-ui;margin-bottom:0}h2{margin-top:36px}article{max-width:720px}small{cursor:default}
+h1{overflow-wrap:anywhere}#home h1{font-size:clamp(23px,8.8vw,76px)}#profile{margin-top:52px}#profile h2{border-top:1px solid var(--b);padding-top:28px}#profile h3{margin-bottom:5px}#profile h3+p{margin-top:0;font:14px/1.6 monospace;color:var(--a)}li{color:var(--m);margin:8px 0}strong{color:var(--a)}article strong{display:block;margin-top:16px}section{align-items:stretch}#profile{scroll-margin:24px}</style><header><nav><a href="#home">Home</a><a href="#writeups">Writeups</a><a href="#articles">Articles</a></nav><button id="lamp" title="Pull or click to change theme"><span></span><svg width="52" height="72" viewBox="0 0 52 72" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 0v12h12V0M20 5h12M20 9h12"/><path id="glass" d="M20 12C20 18 11 18 11 29a15 15 0 0 0 30 0C41 18 32 18 32 12Z"/><path d="M23 13l2 16 5-6M46 0v19"/><g id="cord"><path d="M46 19v32"/><circle cx="46" cy="54" r="3" fill="currentColor"/></g></svg></button>
+<style>#lamp{touch-action:none;display:flex;align-items:center;border:0;padding:0;cursor:grab;user-select:none}#lamp svg{overflow:visible}.paper #glass{fill:#ffda76;filter:drop-shadow(0 0 9px #ffcb55)}body{transition:background .3s,color .3s}header{padding:0;gap:4px}@media(max-width:550px){#lamp span{display:none}nav{gap:12px}}</style>
+<script>
+const lamp=document.querySelector('#lamp'),cord=document.querySelector('#cord');let start=null;
+function applyPaper(on){document.body.classList.toggle('paper',on);lamp.ariaLabel=lamp.firstChild.textContent=on?'Switch to Terminal':'Switch to Paper'}
+let pref;try{pref=localStorage.ajTheme}catch{}
+applyPaper(pref?pref==='paper':matchMedia('(prefers-color-scheme: light)').matches)
+lamp.onpointerdown=e=>{start=e.clientY;lamp.setPointerCapture(e.pointerId)}
+lamp.onpointermove=e=>{if(start!==null)cord.style.transform='translateY('+Math.min(18,Math.max(0,e.clientY-start))+'px)'}
+lamp.onpointercancel=lamp.onpointerup=()=>{start=null;cord.style.transform=''}
+lamp.onclick=()=>{applyPaper(!document.body.classList.contains('paper'));try{localStorage.ajTheme=document.body.className||'terminal'}catch{}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)cord.animate([{transform:'translateY(14px)'},{transform:'translateY(-3px)'},{transform:'translateY(0)'}],300)}
+</script></header>
+<main><div id="home"><small>&gt;_ CYBERSECURITY PORTFOLIO</small><h1>amiablejuggernaut</h1><p>I’m Nithin Soundararajan, a cybersecurity engineer based in College Park, Maryland. I work on mobile application security and applied cryptography. I also compete in CTFs and write about the decisions behind each solution.</p><a href="#profile" id="jump">Experience &amp; projects ↓</a> &nbsp; · &nbsp; <a href="#contact">Contact ↓</a>
+<section><a href="#writeups">Writeups ↗<p>Challenge notes, decisions and lessons learned.</p></a><a href="#articles">Articles ↗<p>Longer explanations and reflections.</p></a></section><small>FEATURED ARTICLE</small><h2>What makes a useful lab notebook?</h2><a href="#notebook">Read the article →</a><div id="profile"><h2>Experience</h2>
+<h3>Mobile Application Security Intern</h3>
+<p>KNUCT Technologies · Hyderabad, India · Jan – Jun 2025</p>
+<p>I assessed mobile apps for insecure storage, weak cryptography and session handling issues. I audited more than 30 third-party SDKs and dependencies against the OWASP Mobile Top 10 and recommended changes to encryption, session management and API use.</p>
+<h3>Research and Development Intern</h3>
+<p>CRRAO AIMSCS · Hyderabad, India · Jul – Dec 2024</p>
+<p>I designed a challenge-response authentication scheme using zero-knowledge proofs and post-quantum techniques to protect against phishing, replay and credential-based attacks.</p>
+<h2>Featured project</h2>
+<h3>Legacy Code Surgeon (AutoPatchAI)</h3>
+<p>University of Maryland · Agentic AI Challenge · 2026 · Team project</p>
+<p>Which issues flagged by a static analyzer actually need a patch? Our team built a system that checks findings before proposing fixes for SQL injection, command injection and path traversal.</p>
+<p>I designed safeguards for the validation process. Each test ran in a temporary sandbox with outbound network access disabled and a limit on automated retries.</p>
+<h2>CTF results</h2>
+<ul><li><strong>1st</strong> — BSides Bangalore CTF 2024 · 500+ teams</li><li><strong>5th</strong> — TCS HackQuest CTF 2025 · 50,000+ participants</li><li><strong>6th</strong> — IIT Madras Binary Clash Reverse Engineering CTF 2025</li><li><strong>23rd</strong> — Amazon AppSec CTF Finals 2025 · North America</li></ul>
+<h2>Education</h2>
+<h3>University of Maryland, College Park</h3>
+<p>Master of Engineering in Cyber Security · Sep 2025 – May 2026 (expected)</p>
+<h3>Amrita School of Computing, India</h3>
+<p>Bachelor of Technology in Computer Science with Cybersecurity · Sep 2021 – May 2025</p>
+<p><strong>Coursework</strong> — Application security, threat modeling, secure coding, cryptography, network security, machine learning and AI.</p>
+<h2>Skills</h2>
+<p><strong>Security</strong> — Mobile and web security, penetration testing, red team operations, vulnerability research, reverse engineering, exploit development, secure architecture review, source code auditing and applied cryptography.</p>
+<p><strong>Tools</strong> — Burp Suite, Metasploit, Nmap, Ghidra, IDA, GDB, ZAP, Semgrep and Wireshark.</p>
+<p><strong>Languages</strong> — C/C++, Python, Java, PHP, Bash, JavaScript and SQL.</p>
+<h2>Certifications</h2>
+<ul><li>Offensive Security Certified Professional (OSCP)</li><li>CompTIA Security+</li><li>eLearnSecurity Junior Penetration Tester (eJPT)</li><li>Microsoft Identity and Access Administrator Associate (SC-300)</li><li>AWS Cloud Security Foundations</li><li>Google Cybersecurity Professional Certificate</li></ul>
+<h2>Leadership and community</h2>
+<h3>After thought · CTF team co-lead</h3>
+<p>Nov 2022 – Dec 2024</p>
+<p>I led strategy and training across web security, cryptography, reverse engineering, forensics and open-source intelligence. Our team ranked sixth nationally on CTFtime in 2024.</p>
+<h3>OWASP · Workshop and CTF coordinator</h3>
+<p>Oct 2021 – Dec 2022</p>
+<p>I organized sessions for more than 200 students on bug bounties, digital forensics, cybercrime investigation, open-source intelligence and fraud awareness.</p>
+<h2 id="contact">Contact</h2>
+<p><a href="mailto:nithinsoundararajan78@gmail.com">Email ↗</a> · <a href="https://www.linkedin.com/in/nithin-soundararajan/">LinkedIn ↗</a> · <a href="https://github.com/ronin7823">GitHub ↗</a></p></div></div>
+<article id='writeups' hidden><h1>Writeups</h1>
+
+<p>This is where I’ll collect my CTF writeups by event and challenge. Each entry will include the question, the evidence and the lesson I took away.</p>
+
+<p>While the first writeup is in progress, <a href="#notebook">read about my note-taking approach →</a>.</p>
+</article>
+<article id='articles' hidden><h1>Articles</h1>
+
+<a href="#notebook">What makes a useful lab notebook? →</a>
+
+<p>A short guide to separating observations from assumptions, with a worked example.</p>
+</article>
+<article id='notebook' hidden><h1>What makes a useful lab notebook?</h1>
+
+<p>A screenshot can tell you what was on the screen. A week later, will it tell you why you cared?</p>
+
+<h2>Record the question first</h2>
+
+<p>Suppose two logs show the same event an hour apart. Before collecting more screenshots, write down the question. Did the event happen twice, or did two tools display the same moment differently?</p>
+
+<h2>Separate observation from explanation</h2>
+
+<strong>Observation</strong> — Both entries have the same event ID. One reads 09:15 UTC and the other reads 10:15 UTC+01:00.
+
+<strong>Interpretation</strong> — Converting both times to UTC gives 09:15. The timestamps are consistent with one event. The matching ID adds evidence if both tools preserve the original identifier.
+
+<strong>What remains open</strong> — Does either tool round timestamps or reuse identifiers? Keep that question visible until the documentation or another record settles it.
+
+<h2>Leave a note for next time</h2>
+
+<p>“Check time zones” is easy to forget. A more useful instruction is “Keep the original timestamp and offset beside a UTC copy before comparing logs.” That sentence gives the next reader a concrete first step.</p>
+</article>
+</main><script>function show(){const id=location.hash.slice(1),el=document.getElementById(id);for(const e of document.querySelector("main").children)e.hidden=e!==(el?.closest("article")||document.getElementById("home"));if(["profile","contact"].includes(id))el.scrollIntoView();else scrollTo(0,0)}onhashchange=show;show()</script>
+
